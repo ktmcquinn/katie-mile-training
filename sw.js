@@ -11,7 +11,7 @@
 //
 // CACHE_VERSION only needs bumping if you want to force-purge old caches
 // (e.g. after renaming/removing files), not on every content change.
-const CACHE_VERSION = "v8.2.2";
+const CACHE_VERSION = "v8.3.0";
 const CACHE_NAME = `mile-training-${CACHE_VERSION}`;
 
 // Files to pre-cache on install so the app can boot offline immediately.
@@ -25,6 +25,7 @@ const PRECACHE_URLS = [
   "./lib/training-math.js",
   "./lib/format.js",
   "./lib/workout.js",
+  "./lib/common-foods.js",
   "./manifest.json",
   "./icon-192-v2.png",
   "./icon-512-v2.png",

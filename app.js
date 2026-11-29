@@ -1483,12 +1483,40 @@
           (m.name || "").toLowerCase().includes(q) || (m.brand || "").toLowerCase().includes(q));
         const esc = (s) => String(s || "").replace(/</g, "&lt;");
         el.style.display = "";
+        // Built-in per-100 g estimates (lib/common-foods.js) for foods you
+        // haven't logged yet — skip any you already have under that name.
+        const have = new Set(items.map((m) => (m.name || "").toLowerCase().replace(/\s*\(.*\)\s*$/, "").trim()));
+        const estimates = q && typeof searchCommonFoods === "function"
+          ? searchCommonFoods(q, 5).filter((f) => !have.has(f.name.toLowerCase()))
+          : [];
+        let estHtml = "";
+        if (estimates.length) {
+          estHtml = `<div class="recent-label">Estimates <span class="recent-hint">— typical values per 100 g</span></div><div class="recent-list est-list">` +
+            estimates.map((f, i) => `<button type="button" class="recent-row est-row" data-est="${i}">
+                <span class="recent-row-name">${esc(f.name)}<span class="recent-sub">${Math.round(f.p)}g P · ${Math.round(f.c)}g C · ${Math.round(f.f)}g F</span></span>
+                <span class="recent-row-cal">${f.cal} cal</span>
+              </button>`).join("") + `</div>`;
+        }
+        const wireEst = () => {
+          el.querySelectorAll(".est-row").forEach((row) => {
+            row.addEventListener("click", () => {
+              const f = estimates[parseInt(row.dataset.est, 10)];
+              if (!f) return;
+              openRecentServe({
+                name: f.name, brand: null, serving: "100 g",
+                cal: f.cal, p: f.p, c: f.c, f: f.f, fiber: f.fiber, na: f.na,
+                source: "estimate", foodId: null,
+              });
+            });
+          });
+        };
         if (!items.length) {
-          el.innerHTML = `<div class="recent-label">${q ? "Your foods" : "Recently consumed"}</div>` +
-            `<div class="recent-empty">${q ? "Nothing you've eaten matches “" + esc(filter) + "”. Use Scan barcode to add a new food." : "Foods you log will show up here."}</div>`;
+          el.innerHTML = (q ? estHtml : "") + `<div class="recent-label">${q ? "Your foods" : "Recently consumed"}</div>` +
+            `<div class="recent-empty">${q ? (estimates.length ? "You haven't logged “" + esc(filter) + "” before — tap an estimate above, or scan the barcode for exact numbers." : "Nothing matches “" + esc(filter) + "”. Use Scan barcode to add a new food.") : "Foods you log will show up here."}</div>`;
+          wireEst();
           return;
         }
-        let html = `<div class="recent-label">${q ? "Your foods" : "Recently consumed"} <span class="recent-hint">— swipe left to delete</span></div><div class="recent-list">`;
+        let html = estHtml + `<div class="recent-label">${q ? "Your foods" : "Recently consumed"} <span class="recent-hint">— swipe left to delete</span></div><div class="recent-list">`;
         for (let i = 0; i < items.length; i++) {
           const m = items[i];
           const sub = m.brand ? `<span class="recent-sub">${esc(m.brand)}</span>` : "";
@@ -1503,6 +1531,7 @@
         html += `</div>`;
         el.innerHTML = html;
         wireRecentRows(el, items, filter);
+        wireEst();
       }
 
       // Tap a row -> serving popup. Swipe left -> reveal Delete -> hides the
