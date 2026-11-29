@@ -264,3 +264,18 @@ create policy "own_strava_modify" on public.strava_tokens
 -- =========================================================================
 -- Done! You can now connect the app from the Cloud Sync section.
 -- =========================================================================
+
+-- Daily calorie targets (read by the habit app to check "stayed under goal")
+create table if not exists public.daily_targets (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  date date not null,
+  calorie_goal integer,
+  calories_eaten integer,
+  updated_at timestamptz default now(),
+  primary key (user_id, date)
+);
+alter table public.daily_targets enable row level security;
+create policy "daily_targets_select_own" on public.daily_targets for select using (auth.uid() = user_id);
+create policy "daily_targets_insert_own" on public.daily_targets for insert with check (auth.uid() = user_id);
+create policy "daily_targets_update_own" on public.daily_targets for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+create policy "daily_targets_delete_own" on public.daily_targets for delete using (auth.uid() = user_id);

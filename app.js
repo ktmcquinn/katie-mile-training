@@ -7374,6 +7374,30 @@
               });
             }
           }
+          // Daily calorie targets — one row per day that has meals logged,
+          // recent days only (last 7). Read by the habit app ("Earn your fun
+          // money") to check "stayed under calorie goal". Days with no meals
+          // are skipped on purpose so they read as "not logged", not "under".
+          const targetRows = [];
+          {
+            const today = todayISO();
+            const oldest = addDaysISO(today, -6);
+            for (const date in MEALS) {
+              if (date < oldest || date > today) continue;
+              const dayMeals = MEALS[date] || [];
+              if (!dayMeals.length) continue;
+              let t = null;
+              try { t = buildTodayTarget(date); } catch (e) { t = null; }
+              if (!t || !t.targetCal) continue;
+              targetRows.push({
+                user_id: uid,
+                date,
+                calorie_goal: Math.round(t.targetCal),
+                calories_eaten: Math.round(sumMacros(dayMeals).cal || 0),
+                updated_at: new Date().toISOString(),
+              });
+            }
+          }
           // Saved foods (searchable pantry of scans + USDA picks). One row
           // per saved product, keyed by its stable `key` so re-scanning the
           // same product updates a single row instead of duplicating.
@@ -7471,6 +7495,12 @@
               supaClient
                 .from("meals")
                 .upsert(mealRows, { onConflict: "id" }),
+            );
+          if (targetRows.length)
+            ops.push(
+              supaClient
+                .from("daily_targets")
+                .upsert(targetRows, { onConflict: "user_id,date" }),
             );
           if (savedFoodRows.length)
             ops.push(
