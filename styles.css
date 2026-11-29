@@ -5184,3 +5184,8 @@ html .modal .rn-text-btn {
 html .modal .modal-hint { font-size: 13px; color: var(--rn-sub); text-align: center; margin: 4px 0 8px; }
 /* keep the row's meta text clear of the tap-for-details arrow */
 html .modal .modal-child.is-clickable .modal-child-title { padding-right: 22px; }
+
+/* Fuel search: live food-database results */
+.db-row .db-chev { font-size: 22px; color: var(--rn-sub); line-height: 1; padding-left: 8px; }
+.db-row.is-loading { opacity: 0.5; }
+.db-row .recent-sub { display: block; }

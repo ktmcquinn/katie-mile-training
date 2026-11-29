@@ -68,12 +68,18 @@ function toNum(v) {
 // fat | 19g carbs | 3g protein". For branded foods we use the declared
 // serving; for others we say "Per 100 g".
 function buildDescription(food) {
-  const cal     = findNutrient(food, NUTRIENT_IDS.CALORIES);
-  const fat     = findNutrient(food, NUTRIENT_IDS.FAT);
-  const carbs   = findNutrient(food, NUTRIENT_IDS.CARBS);
-  const protein = findNutrient(food, NUTRIENT_IDS.PROTEIN);
-  const serv = food.servingSize && food.servingSizeUnit
-    ? `${food.servingSize}${food.servingSizeUnit}`
+  // Search results report nutrients per 100 g, so scale them to the label
+  // serving when we show "Per <serving>" for branded foods.
+  const hasServing = !!(food.servingSize && food.servingSizeUnit && /^(g|grm|ml|mlt)$/i.test(food.servingSizeUnit));
+  const k = hasServing ? food.servingSize / 100 : 1;
+  const sc = (v) => (v == null ? null : v * k);
+  const cal     = sc(findNutrient(food, NUTRIENT_IDS.CALORIES));
+  const fat     = sc(findNutrient(food, NUTRIENT_IDS.FAT));
+  const carbs   = sc(findNutrient(food, NUTRIENT_IDS.CARBS));
+  const protein = sc(findNutrient(food, NUTRIENT_IDS.PROTEIN));
+  const unit = hasServing && /^m/i.test(food.servingSizeUnit) ? "ml" : "g";
+  const serv = hasServing
+    ? `${Math.round(food.servingSize)} ${unit}`
     : "100 g";
   if (cal == null && fat == null && carbs == null && protein == null) return "";
   const bits = [];
@@ -146,9 +152,11 @@ function buildServings(food) {
         if (ln[key] && ln[key].value != null) return toNum(ln[key].value);
         return fallback == null ? null : fallback * factor;
       };
+      const labelGrams = /^(g|grm|ml|mlt)$/i.test(food.servingSizeUnit) ? toNum(food.servingSize) : null;
       servings.push({
         serving_id: "label",
         description: desc,
+        grams: labelGrams,
         calories:      get("calories",     per100.calories),
         protein:       get("protein",      per100.protein),
         carbs:         get("carbohydrates", per100.carbs),
@@ -177,7 +185,7 @@ function buildServings(food) {
         || [p.amount, p.measureUnit && p.measureUnit.name, p.modifier]
             .filter(Boolean).join(" ").trim())
         || `${grams} g portion`;
-      servings.push(servingFromBase(desc, factor, per100, `p${p.id || servings.length}`));
+      servings.push({ ...servingFromBase(desc, factor, per100, `p${p.id || servings.length}`), grams });
     }
   }
 
@@ -191,6 +199,7 @@ function servingFromBase(description, factor, per100, id) {
   return {
     serving_id: id,
     description,
+    grams: factor * 100,
     calories:      scale(per100.calories),
     protein:       scale(per100.protein),
     carbs:         scale(per100.carbs),

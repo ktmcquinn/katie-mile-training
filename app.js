@@ -1512,8 +1512,10 @@
         };
         if (!items.length) {
           el.innerHTML = (q ? estHtml : "") + `<div class="recent-label">${q ? "Your foods" : "Recently consumed"}</div>` +
-            `<div class="recent-empty">${q ? (estimates.length ? "You haven't logged “" + esc(filter) + "” before — tap an estimate above, or scan the barcode for exact numbers." : "Nothing matches “" + esc(filter) + "”. Use Scan barcode to add a new food.") : "Foods you log will show up here."}</div>`;
+            `<div class="recent-empty">${q ? "You haven't logged “" + esc(filter) + "” before." : "Foods you log will show up here."}</div>` +
+            (q ? `<div id="dbResults"></div>` : "");
           wireEst();
+          if (q) scheduleDbSearch(q, el);
           return;
         }
         let html = estHtml + `<div class="recent-label">${q ? "Your foods" : "Recently consumed"} <span class="recent-hint">— swipe left to delete</span></div><div class="recent-list">`;
@@ -1529,9 +1531,92 @@
           </div>`;
         }
         html += `</div>`;
+        if (q) html += `<div id="dbResults"></div>`;
         el.innerHTML = html;
         wireRecentRows(el, items, filter);
         wireEst();
+        if (q) scheduleDbSearch(q, el);
+      }
+
+      // ---- Live USDA FoodData Central search (via /api/usda/proxy) ----
+      // Runs ~350 ms after typing stops (3+ letters); results are cached per
+      // query. Tapping a result fetches its servings and opens the same
+      // serving popup as recent foods (label serving or grams).
+      let DB_SEARCH_TIMER = null;
+      let DB_SEARCH_SEQ = 0;
+      const DB_CACHE = {};
+      function dbPretty(name) {
+        const s = String(name || "");
+        if (s && s === s.toUpperCase()) {
+          return s.toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase());
+        }
+        return s;
+      }
+      function scheduleDbSearch(q, el) {
+        clearTimeout(DB_SEARCH_TIMER);
+        const box = el.querySelector("#dbResults");
+        if (!box) return;
+        const query = String(q).trim();
+        if (query.length < 3) { box.innerHTML = ""; return; }
+        if (DB_CACHE[query]) { renderDbResults(box, DB_CACHE[query]); return; }
+        box.innerHTML = `<div class="recent-label">Food database</div><div class="recent-empty">Searching…</div>`;
+        const seq = ++DB_SEARCH_SEQ;
+        DB_SEARCH_TIMER = setTimeout(async () => {
+          try {
+            const results = await foodSearchApi(query);
+            DB_CACHE[query] = results;
+            if (seq === DB_SEARCH_SEQ && box.isConnected) renderDbResults(box, results);
+          } catch (err) {
+            if (seq === DB_SEARCH_SEQ && box.isConnected) {
+              box.innerHTML = `<div class="recent-label">Food database</div><div class="recent-empty">${navigator.onLine ? "Couldn't reach the food database — try again in a moment." : "You're offline — the food database needs a connection."}</div>`;
+            }
+          }
+        }, 350);
+      }
+      function renderDbResults(box, results) {
+        const esc = (s) => String(s || "").replace(/</g, "&lt;");
+        if (!results.length) {
+          box.innerHTML = `<div class="recent-label">Food database</div><div class="recent-empty">No matches. Try fewer words, or Scan barcode.</div>`;
+          return;
+        }
+        box.innerHTML = `<div class="recent-label">Food database <span class="recent-hint">— USDA, incl. branded foods</span></div><div class="recent-list db-list">` +
+          results.map((r, i) => {
+            const teaser = (r.description || "").replace(/\s*\|\s*/g, " · ");
+            const brand = r.brand ? dbPretty(r.brand) : "";
+            return `<button type="button" class="recent-row db-row" data-db="${i}">
+              <span class="recent-row-name">${esc(dbPretty(r.name))}<span class="recent-sub">${esc([brand, teaser].filter(Boolean).join(" · "))}</span></span>
+              <span class="db-chev" aria-hidden="true">›</span>
+            </button>`;
+          }).join("") + `</div>`;
+        box.querySelectorAll(".db-row").forEach((row) => {
+          row.addEventListener("click", async () => {
+            const r = results[parseInt(row.dataset.db, 10)];
+            if (!r || row.classList.contains("is-loading")) return;
+            row.classList.add("is-loading");
+            try {
+              const food = await foodLookupApi(r.food_id);
+              const servs = (food && food.servings) || [];
+              const s = servs[0];
+              if (!s) throw new Error("No nutrition data for this food");
+              let serving = s.description || "1 serving";
+              if (s.grams && !/\d\s*(g|ml)\b/i.test(serving)) serving += ` (${Math.round(s.grams)} g)`;
+              openRecentServe({
+                name: dbPretty(food.name || r.name),
+                brand: food.brand ? dbPretty(food.brand) : null,
+                serving,
+                cal: s.calories || 0,
+                p: s.protein, c: s.carbs, f: s.fat, fiber: s.fiber,
+                na: s.sodium != null ? s.sodium : null,
+                source: "usda",
+                foodId: food.food_id || r.food_id,
+              });
+            } catch (err) {
+              showToast("Couldn't load that food: " + (err.message || err), "error");
+            } finally {
+              row.classList.remove("is-loading");
+            }
+          });
+        });
       }
 
       // Tap a row -> serving popup. Swipe left -> reveal Delete -> hides the
@@ -2339,7 +2424,7 @@
       let currentFoodDetail = null; // result of /food/{id} after a pick
 
       async function foodSearchApi(query) {
-        const url = `${FOOD_API_BASE}?method=search&query=${encodeURIComponent(query)}&max=10`;
+        const url = `${FOOD_API_BASE}?method=search&query=${encodeURIComponent(query)}&max=8`;
         const res = await fetch(url);
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Search failed");
