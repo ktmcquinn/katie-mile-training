@@ -68,217 +68,217 @@ const DATA = (function () {
 
   const WEEKS = [
   // ===== PHASE 1 — REBUILD (4 runs + 3 strength; Pilates counts on class weeks) =====
-  week(1, {phase:1, miles:10, start:"2026-11-23", theme:"Ease back in. All easy — run/walk is fine if the Achilles is stiff. Learn the lifts at moderate loads."}, [
-      E(P0, 2.5, "Run/walk is fine."),
+  week(1, {phase:1, miles:14, start:"2026-11-23", theme:"Ease back in. All easy — run/walk is fine if the Achilles is stiff. Learn the lifts at moderate loads."}, [
+      E(P0, 3, "Run/walk is fine."),
       SA("First week back — light loads, learn the movements."),
       EB(P0, 2),
       R(),
-      E(P0, 2.5),
-      L(P0, 3),
+      E(P0, 3),
+      L(P0, 6),
       PL(),
   ]),
-  week(2, {phase:1, miles:16, start:"2026-11-30", theme:"Still all easy. Calf isometrics before every run."}, [
+  week(2, {phase:1, miles:12, start:"2026-11-30", theme:"Down week (ran 12). Calf isometrics before every run."}, [
+      E(P0, 3),
+      SA(),
+      EB(P0, 3),
+      R(),
+      E(P0, 2.5),
+      L(P0, 3.5),
+      SC(),
+  ]),
+  week(3, {phase:1, miles:16, start:"2026-12-07", theme:"Build 1 of 3. Strides start Friday — smooth and relaxed, not sprints."}, [
       E(P0, 4),
       SA(),
       EB(P0, 3.5),
       R(),
-      E(P0, 3.5),
+      ST(P0, 3.5),
       L(P0, 5),
-      SC(),
+      PL(),
   ]),
-  week(3, {phase:1, miles:18, start:"2026-12-07", theme:"Strides start Friday — smooth and relaxed, not sprints."}, [
-      E(P0, 4),
+  week(4, {phase:1, miles:18, start:"2026-12-14", theme:"Build 2 of 3. Achilles check: still tight mid-December? Book a physio before base phase."}, [
+      E(P0, 4.5),
       SA(),
       EB(P0, 4),
       R(),
-      ST(P0, 4),
+      ST(P0, 3.5),
       L(P0, 6),
-      PL(),
+      SC(),
   ]),
-  week(4, {phase:1, miles:20, start:"2026-12-14", theme:"Building. Achilles check: still tight mid-December? Book a physio before base phase."}, [
+  week(5, {phase:1, miles:20, start:"2026-12-21", theme:"Build 3 of 3 — Christmas week. Keep every run easy and enjoy it."}, [
       E(P0, 5),
       SA(),
       EB(P0, 4),
       R(),
       ST(P0, 4),
       L(P0, 7),
-      SC(),
-  ]),
-  week(5, {phase:1, miles:18, start:"2026-12-21", theme:"Christmas week — lighter. Lift at ~70% loads."}, [
-      E(P0, 4),
-      SA("Lighter week — ~70% loads."),
-      EB(P0, 4),
-      R(),
-      ST(P0, 4),
-      L(P0, 6),
       PL(),
   ]),
-  week(6, {phase:1, miles:22, start:"2026-12-28", theme:"Last rebuild week. Next week the 5th run comes in and Strength C drops."}, [
-      E(P0, 5),
-      SA(),
-      EB(P0, 5),
+  week(6, {phase:1, miles:16, start:"2026-12-28", theme:"Down week — absorb the build. Lift at ~70% loads. Next week the 5th run comes in and Strength C drops."}, [
+      E(P0, 4),
+      SA("Down week — ~70% loads."),
+      EB(P0, 3),
       R(),
-      ST(P0, 4),
-      L(P0, 8),
+      ST(P0, 3),
+      L(P0, 6),
       SC(),
   ]),
 
   // ===== PHASE 2 — AEROBIC BASE (5 runs + 2 strength) =====
-  week(7, {phase:2, miles:24, start:"2027-01-04", theme:"5 runs a week from here. Monday = strides only this week."}, [
+  week(7, {phase:2, miles:21, start:"2027-01-04", theme:"Build 1 of 3. 5 runs a week from here. Monday = strides only this week."}, [
       ST(P0, 4),
       SA(),
-      E(P0, 4),
-      ST(P0, 4, SB_TXT),
-      E(P0, 4),
-      L(P0, 8),
+      E(P0, 3.5),
+      ST(P0, 3.5, SB_TXT),
+      E(P0, 3),
+      L(P0, 7),
       PL(),
   ]),
-  week(8, {phase:2, miles:26, start:"2027-01-11", theme:"First light speed — fartlek by feel."}, [
+  week(8, {phase:2, miles:23, start:"2027-01-11", theme:"Build 2 of 3. First light speed — fartlek by feel."}, [
       SP("fartlek 8x1:00", "WU 1 mi. MAIN: 8x1:00 @10K effort (~" + P0.k10 + "), 1:00 easy jog between. CD 1 mi. ~4.5 mi."),
       SA(),
       E(P0, 4),
       ST(P0, 4, SB_TXT),
-      E(P0, 4.5),
-      L(P0, 9),
+      E(P0, 3),
+      L(P0, 7.5),
       R(),
   ]),
-  week(9, {phase:2, miles:28, start:"2027-01-18", theme:"First tempo. Comfortably hard, not a race."}, [
+  week(9, {phase:2, miles:25, start:"2027-01-18", theme:"Build 3 of 3. First tempo. Comfortably hard, not a race."}, [
       SP("tempo 3x8:00", "WU 1.5 mi. MAIN: 3x8:00 @ tempo (~" + P0.tempo + "/mi), 2:00 jog between. CD 1 mi. ~5 mi."),
       SA(),
-      E(P0, 5),
-      ST(P0, 5, SB_TXT),
-      E(P0, 4),
-      L(P0, 9),
+      E(P0, 4.5),
+      ST(P0, 4, SB_TXT),
+      E(P0, 3.5),
+      L(P0, 8),
       PL(),
   ]),
-  week(10, {phase:2, miles:24, start:"2027-01-25", theme:"Cutback week — absorb the work. Lift at ~70%."}, [
+  week(10, {phase:2, miles:20, start:"2027-01-25", theme:"Down week — absorb the work. Lift at ~70%."}, [
       SP("fartlek 10x1:00", "WU 1 mi. MAIN: 10x1:00 hard / 1:00 easy, continuous. CD 0.5 mi. ~4 mi."),
-      SA("Cutback week — ~70% loads."),
-      E(P0, 4),
-      ST(P0, 4, SB_TXT),
-      E(P0, 4),
-      L(P0, 8),
+      SA("Down week — ~70% loads."),
+      E(P0, 3.5),
+      ST(P0, 3, SB_TXT),
+      E(P0, 3),
+      L(P0, 6.5),
       R(),
   ]),
-  week(11, {phase:2, miles:29, start:"2027-02-01", theme:"Last base week. NRC plan starts next Monday."}, [
+  week(11, {phase:2, miles:26, start:"2027-02-01", theme:"Build 1 of 3. Last base week. NRC plan starts next Monday."}, [
       SP("tempo 2x12:00", "WU 1.5 mi. MAIN: 2x12:00 @ tempo (~" + P0.tempo + "/mi), 3:00 jog between. CD 1 mi. ~5 mi."),
       SA(),
-      E(P0, 5),
-      ST(P0, 5, SB_TXT),
-      E(P0, 4),
-      L(P0, 10),
+      E(P0, 4.5),
+      ST(P0, 4.5, SB_TXT),
+      E(P0, 3.5),
+      L(P0, 8.5),
       PL(),
   ]),
 
   // ===== PHASE 3 — NRC BUILD (NRC 14 → 8 weeks to go) + 10K tune-up =====
-  week(12, {phase:3, miles:31, start:"2027-02-08", theme:"NRC 14 weeks to go. Paces step up to the mid-build row."}, [
+  week(12, {phase:3, miles:28, start:"2027-02-08", theme:"Build 2 of 3. NRC 14 weeks to go. Paces step up to the mid-build row."}, [
       SP("First Speed Run", "NRC intervals. WU 1.5 mi. MAIN: 8x1:00 @5K (" + P1.k5 + "), 1:00 recovery between. CD 1 mi. ~4.5 mi."),
       SA(),
-      E(P1, 5.5, "(NRC: 14 Weeks to Go — extended.)"),
+      E(P1, 5, "(NRC: 14 Weeks to Go — extended.)"),
       SP("One Hard Two Easy", "NRC fartlek. WU 1 mi. MAIN: 21:00 fartlek — 1:00 hard / 2:00 easy. CD 1 mi. ~4.5 mi.", SB_TXT),
-      E(P1, 5.5, "(NRC: Easy Run — extended.)"),
-      L(P1, 11, "(NRC: 5K Run — extended for volume.)"),
+      E(P1, 5, "(NRC: Easy Run — extended.)"),
+      L(P1, 9, "(NRC: 5K Run — extended for volume.)"),
       R(),
   ]),
-  week(13, {phase:3, miles:32, start:"2027-02-15", theme:"NRC 13 weeks to go."}, [
+  week(13, {phase:3, miles:30, start:"2027-02-15", theme:"Build 3 of 3. NRC 13 weeks to go."}, [
       SP("No Time Go Time", "WU 1.5 mi. MAIN: 1:00 @mile (" + P1.mile + ") / 2:00 @5K (" + P1.k5 + ") / 3:00 @10K (" + P1.k10 + ") / 2:00 @5K / 1:00 @mile, 1:00 recovery between. CD 1 mi. ~4.5 mi."),
       SA(),
-      E(P1, 5.5, "(NRC: 13 Weeks to Go — extended.)"),
+      E(P1, 5, "(NRC: 13 Weeks to Go — extended.)"),
       SP("Run Strong. Repeat.", "WU 1.5 mi. MAIN: [4x1:30 @5K (" + P1.k5 + ") + 1x1:30 @mile (" + P1.mile + ")] x2; 0:45 recovery after 5K reps, 1:00 after mile. CD 1 mi. ~5 mi.", SB_TXT),
-      E(P1, 6, "(NRC: Recovery Run with Headspace.)"),
-      L(P1, 11, "(NRC: Four Mile Run — extended.)"),
+      E(P1, 5.5, "(NRC: Recovery Run with Headspace.)"),
+      L(P1, 10, "(NRC: Four Mile Run — extended.)"),
       PL(),
   ]),
-  week(14, {phase:3, miles:34, start:"2027-02-22", theme:"NRC 12 weeks to go. First hill session — gentle grade."}, [
+  week(14, {phase:3, miles:24, start:"2027-02-22", theme:"Down week. NRC 12 weeks to go. First hill session — gentle grade. Lift at ~70%."}, [
       SP("Runner Up (hills)", "NRC hill workout. WU 1.5 mi. MAIN: 5x[0:45 uphill @10K effort + 0:15 @best effort]; 1:15 recovery after 10K effort, 0:45 after best. Gentle grade — run it flat if the Achilles complains. CD 1 mi. ~4.5 mi."),
-      SA(),
-      E(P1, 5.5, "(NRC: 12 Weeks to Go — extended.)"),
+      SA("Down week — ~70% loads."),
+      E(P1, 3.5, "(NRC: 12 Weeks to Go — extended.)"),
       SP("Triple 7's", "WU 1.5 mi. MAIN: 3x7:00 @5K (" + P1.k5 + "), 2:30 recovery. CD 1 mi. ~5.5 mi.", SB_TXT),
-      E(P1, 6.5, "(NRC: Just A Run.)"),
-      L(P1, 12),
+      E(P1, 3.5, "(NRC: Just A Run.)"),
+      L(P1, 7),
       R(),
   ]),
-  week(15, {phase:3, miles:30, start:"2027-03-01", theme:"NRC 11 weeks to go. Cutback week — lift at ~70%."}, [
+  week(15, {phase:3, miles:31, start:"2027-03-01", theme:"Build 1 of 3. NRC 11 weeks to go."}, [
       SP("The Rundown", "WU 1.5 mi. MAIN: 3x1:00 @mile, 3x2:00 @5K, 2x1:00 @mile, 2x2:00 @5K, 1x1:00 @mile, 1x2:00 @5K (" + P1.mile + " / " + P1.k5 + "); 1:00 recovery after mile, 1:30 after 5K. CD 1 mi. ~4.5 mi."),
-      SA("Cutback week — ~70% loads."),
+      SA(),
       E(P1, 5.5, "(NRC: 11 Weeks to Go — extended.)"),
       SP("Tempo Run", "NRC tempo (Emily Infeld). WU 1.5 mi. MAIN: 25:00 tempo @ " + P1.tempo + "/mi. CD 1 mi. ~5.5 mi.", SB_TXT),
-      E(P1, 5.5, "(NRC: Running Towards Your Goal.)"),
-      L(P1, 9, "(NRC: 10K Run — extended.)"),
+      E(P1, 5, "(NRC: Running Towards Your Goal.)"),
+      L(P1, 10.5, "(NRC: 10K Run — extended.)"),
       PL(),
   ]),
-  week(16, {phase:3, miles:35, start:"2027-03-08", theme:"NRC 10 weeks to go."}, [
+  week(16, {phase:3, miles:33, start:"2027-03-08", theme:"Build 2 of 3. NRC 10 weeks to go."}, [
       SP("Sneaky Speed", "WU 1.5 mi. MAIN: 3x[1:30 @5K (" + P1.k5 + ") + 3x0:45 @mile (" + P1.mile + ")], 1:00 recovery between all. CD 1 mi. ~4.5 mi."),
       SA(),
       E(P1, 5.5, "(NRC: 10 Weeks to Go — extended.)"),
       SP("Out Strong Back Fast", "NRC progression tempo. WU 1.5 mi. MAIN: 23:00 progression — start at tempo (" + P1.tempo + "), finish near 10K pace (" + P1.k10 + "). CD 1 mi. ~5.5 mi.", SB_TXT),
-      E(P1, 6.5, "(NRC: 30 Minute Head Starts — extended.)"),
-      L(P1, 13, "(NRC: Another 10K Run — extended.)"),
+      E(P1, 6, "(NRC: 30 Minute Head Starts — extended.)"),
+      L(P1, 11.5, "(NRC: Another 10K Run — extended.)"),
       R(),
   ]),
-  week(17, {phase:3, miles:36, start:"2027-03-15", theme:"NRC 9 weeks to go. Biggest week before the tune-up."}, [
+  week(17, {phase:3, miles:35, start:"2027-03-15", theme:"Build 3 of 3. NRC 9 weeks to go. Biggest week before the tune-up."}, [
       SP("Run Fast. Repeat.", "WU 1.5 mi. MAIN: 20x0:30 @mile (" + P1.mile + ") — #1 and #11 @5K — 1:00 recovery between. CD 1 mi. ~5 mi."),
       SA(),
-      E(P1, 6.5, "(NRC: 9 Weeks to Go — extended.)"),
+      E(P1, 6, "(NRC: 9 Weeks to Go — extended.)"),
       SP("Hill Hillier Hilliest", "NRC hill workout. WU 1.5 mi. MAIN: 3x[1:00 @10K effort / 0:45 @5K effort / 0:30 @mile effort] uphill; recovery 2:00 / 1:30 / 1:00. Flat if the Achilles complains. CD 1 mi. ~5 mi.", SB_TXT),
-      E(P1, 6.5, "(NRC: Run with Shalane Flanagan, 45:00.)"),
+      E(P1, 6, "(NRC: Run with Shalane Flanagan, 45:00.)"),
       L(P1, 13, "(NRC: Eight Mile Run — extended.)"),
       PL(),
   ]),
-  week(18, {phase:3, miles:31, start:"2027-03-22", theme:"NRC 8 weeks to go — 10K TUNE-UP week. Pick a race Mar 27/28 (shift the week if yours is a different weekend)."}, [
+  week(18, {phase:3, miles:28, start:"2027-03-22", theme:"Down week + 10K TUNE-UP. NRC 8 weeks to go. Pick a race Mar 27/28 (shift the week if yours is a different weekend)."}, [
       SP("The Shifter", "WU 1.5 mi. MAIN: 4:00 recovery pace → 1:00 @mile; 3:00 @10K → 1:00 @mile; 2:00 @5K → 1:00 @mile; 1:00 @mile → 1:00 @best. 1:00 / 1:30 / 2:00 recovery after each block. CD 1 mi. ~5 mi."),
       SA("Race week — ~70% loads, nothing new."),
-      E(P1, 5.5, "(NRC: 8 Weeks to Go — extended.)"),
-      ST(P1, 5, SL_TXT),
-      E(P1, 4.5),
+      E(P1, 4.5, "(NRC: 8 Weeks to Go — extended.)"),
+      ST(P1, 4, SL_TXT),
+      E(P1, 3.5),
       E(P1, 2, "Shakeout + 4 relaxed strides. Lay out race kit."),
       RC("🏁 10K TUNE-UP RACE", "Race day (tune-up). WU 2 mi + 4 strides; race the 10K hard but even. ~45:45 (7:20/mi) or faster = on track for sub-1:40. CD 1 mi. ~9 mi total. Racing Saturday instead? Swap with the shakeout."),
   ]),
 
   // ===== PHASE 4 — HALF-SPECIFIC (NRC 7 → 3 weeks to go) =====
-  week(19, {phase:4, miles:35, start:"2027-03-29", theme:"NRC 7 weeks to go. Update paces from your 10K: ≤45:45 → goal paces as written; 46-48 → use the mid-build row and aim ~1:42."}, [
+  week(19, {phase:4, miles:34, start:"2027-03-29", theme:"Build 1 of 3. NRC 7 weeks to go. Update paces from your 10K: ≤45:45 → goal paces as written; 46-48 → use the mid-build row and aim ~1:42."}, [
       E(P2, 4, "Day after the 10K — truly easy."),
       SA(),
-      E(P2, 6.5, "(NRC: 7 Weeks to Go — extended.)"),
+      E(P2, 6, "(NRC: 7 Weeks to Go — extended.)"),
       SP("Deuces", "WU 1.5 mi. MAIN: 10x2:00 @5K (" + P2.k5 + "), 1:00 recovery (2:00 after #4 and #8). CD 1 mi. ~6 mi.", SB_TXT),
-      E(P2, 6.5, "(NRC: Just Another Run.)"),
+      E(P2, 6, "(NRC: Just Another Run.)"),
       L(P2, 12, "(NRC: Ten Mile Run.)"),
       PL(),
   ]),
-  week(20, {phase:4, miles:39, start:"2027-04-05", theme:"NRC 6 weeks to go. PEAK WEEK."}, [
+  week(20, {phase:4, miles:36, start:"2027-04-05", theme:"Build 2 of 3. NRC 6 weeks to go."}, [
       SP("Rock n Roller", "WU 1.5 mi. MAIN: 5:00 @10K / 2:30 @5K / 1:00 @mile / 0:30 @best / 0:30 @best / 1:00 @mile / 2:30 @5K / 5:00 @10K (" + P2.k10 + " / " + P2.k5 + " / " + P2.mile + "); 1:30 recovery after 10K + 5K, 1:00 after mile + best. CD 1 mi. ~5.5 mi."),
       SA(),
-      E(P2, 6.5, "(NRC: 6 Weeks to Go — extended.)"),
+      E(P2, 5.5, "(NRC: 6 Weeks to Go — extended.)"),
       SP("8K Tempo Run", "2K WU. MAIN: 8K (5 mi) tempo @ " + P2.tempo + "/mi. 2K CD. ~7.5 mi.", SB_TXT),
-      E(P2, 6.5, "(NRC: Suckcess Run.)"),
+      E(P2, 4.5, "(NRC: Suckcess Run.)"),
       L(P2, 13, "(NRC: Another Ten Mile Run — extended.)"),
       R(),
   ]),
-  week(21, {phase:4, miles:36, start:"2027-04-12", theme:"NRC 5 weeks to go. Saturday is the dress rehearsal."}, [
+  week(21, {phase:4, miles:38, start:"2027-04-12", theme:"Build 3 of 3 — PEAK WEEK. NRC 5 weeks to go. Saturday is the dress rehearsal."}, [
       SP("90's", "WU 1.5 mi. MAIN: 3x[1:30 @5K / 1:30 @10K / 1:30 @mile] (" + P2.k5 + " / " + P2.k10 + " / " + P2.mile + "), 1:30 recovery between each. CD 1 mi. ~5.5 mi."),
       SA(),
-      E(P2, 7, "(NRC: 5 Weeks to Go — extended.)"),
+      E(P2, 8, "(NRC: 5 Weeks to Go — extended.)"),
       SP("Speedurance", "WU 1.5 mi. MAIN: 3x2:00 @5K / 10:00 tempo (" + P2.tempo + ") / 3x2:00 @5K; 1:00 after 5K reps, 2:00 after tempo. CD 1 mi. ~6 mi.", SB_TXT),
-      E(P2, 7, "(NRC: Thank You Run, 45:00.)"),
-      LD("DRESS REHEARSAL — 10.5 mi: 1.5 mi easy, then 8 mi (13.1K) @ goal half pace 7:35/mi, 1 mi easy. Race kit, race breakfast, practice gels. (NRC: 13.1K Dress Rehearsal.)"),
+      E(P2, 6.5, "(NRC: Thank You Run, 45:00.)"),
+      LD("DRESS REHEARSAL — 12 mi: 2 mi easy, then 8 mi (13.1K) @ goal half pace 7:35/mi, 2 mi easy. Race kit, race breakfast, practice gels. (NRC: 13.1K Dress Rehearsal.)"),
       PL(),
   ]),
-  week(22, {phase:4, miles:38, start:"2027-04-19", theme:"NRC 4 weeks to go. Longest run of the plan on Saturday."}, [
+  week(22, {phase:4, miles:31, start:"2027-04-19", theme:"Down week. NRC 4 weeks to go. Lift at ~70%."}, [
       SP("5 x 5 x 10K Pace", "WU 1.5 mi. MAIN: 5x5:00 @10K (" + P2.k10 + "), 2:00 recovery. CD 1 mi. ~6 mi."),
-      SA(),
-      E(P2, 6.5, "(NRC: 4 Weeks to Go — extended.)"),
+      SA("Down week — ~70% loads."),
+      E(P2, 5, "(NRC: 4 Weeks to Go — extended.)"),
       SP("Two Hard. One Easy.", "NRC fartlek. WU 1 mi. MAIN: 21:00 fartlek — 2:00 hard / 1:00 easy. CD 1 mi. ~5 mi.", SB_TXT),
-      E(P2, 6.5, "(NRC: Whole Run with Headspace, 45:00.)"),
-      L(P2, 14, "(NRC: 20K Run — longest of the plan.)"),
+      E(P2, 4, "(NRC: Whole Run with Headspace, 45:00.)"),
+      L(P2, 11, "(NRC: 20K Run — longest of the plan.)"),
       R(),
   ]),
-  week(23, {phase:4, miles:35, start:"2027-04-26", theme:"NRC 3 weeks to go. Last heavy lift Tuesday."}, [
+  week(23, {phase:4, miles:36, start:"2027-04-26", theme:"Last big week. NRC 3 weeks to go. Longest run of the plan on Saturday. Last heavy lift Tuesday."}, [
       SP("Long and Strong and Fast", "WU 1 mi. MAIN: 3x[8:00 @10K / 4:00 @5K / 2:00 @mile] (" + P2.k10 + " / " + P2.k5 + " / " + P2.mile + "); 3:00 recovery after 10K, 2:00 after 5K + mile. CD 1 mi. ~6.5 mi."),
       SA("Last heavy session before the race."),
       E(P2, 5.5, "(NRC: 3 Weeks to Go — extended.)"),
       SP("Bring It Down", "NRC progression tempo. WU 1 mi. MAIN: 15:00 continuous — 5:00 recovery pace / 4:00 @10K / 3:00 @5K / 2:00 @mile / 1:00 @best. CD 1 mi. ~4.5 mi.", SB_TXT),
-      E(P2, 7.5, "(NRC: Run with Eliud Kipchoge, 60:00.)"),
-      L(P2, 11, "(NRC: One Hour Run — extended a little.)"),
+      E(P2, 5.5, "(NRC: Run with Eliud Kipchoge, 60:00.)"),
+      L(P2, 14, "(NRC: One Hour Run — extended a little.)"),
       PL(),
   ]),
 
@@ -323,28 +323,28 @@ const DATA = (function () {
     "name": "Rebuild",
     "weeks": "1-6",
     "color": "#5CB88A",
-    "goal": "Come back from the post-Dresden break. All easy running (4 runs/wk) + 3 strength sessions (Pilates counts on class weeks). Heavy calf/Achilles and hip work; calf isometrics before every run."
+    "goal": "Come back from the post-Dresden break. All easy running (4 runs/wk), 3 weeks up / 1 week down + 3 strength sessions (Pilates counts on class weeks). Heavy calf/Achilles and hip work; calf isometrics before every run."
   },
   {
     "num": 2,
     "name": "Aerobic Base",
     "weeks": "7-11",
     "color": "#6B9FD4",
-    "goal": "5 runs/wk + 2 strength. Build to 29 mi/wk with one light session (fartlek / tempo) and long runs up to 10 mi."
+    "goal": "5 runs/wk + 2 strength. Build to 26 mi/wk (3 weeks up, 1 down) with one light session (fartlek / tempo) and long runs up to 8.5 mi."
   },
   {
     "num": 3,
     "name": "NRC Build + 10K",
     "weeks": "12-18",
     "color": "#D4A050",
-    "goal": "NRC 14 → 8 weeks to go. Two NRC speed runs a week at mid-build paces, long runs to 13 mi, 10K tune-up the weekend of Mar 28."
+    "goal": "NRC 14 → 8 weeks to go. Two NRC speed runs a week at mid-build paces, long runs to 13 mi, 10K tune-up in a down week the weekend of Mar 28."
   },
   {
     "num": 4,
     "name": "Half-Specific",
     "weeks": "19-23",
     "color": "#3B7D72",
-    "goal": "NRC 7 → 3 weeks to go at goal paces. Peak 39 mi, 8K tempo, 8-mile dress rehearsal at 7:35, longest run 14 mi."
+    "goal": "NRC 7 → 3 weeks to go at goal paces. Peak 38 mi (wk 21), 8K tempo, 12-mile dress rehearsal with 8 at 7:35, longest run 14 mi (wk 23)."
   },
   {
     "num": 5,

@@ -3,7 +3,7 @@
 **Race:** Riga Half Marathon, Sun May 16, 2027
 **Goal:** sub-1:40 = 7:35/mi (4:43/km) → 1:39:20
 **Start point:** Dresden 1:45–1:50 (Oct 25, 2026), then ~4 weeks mostly resting; Achilles tighter after the break.
-**Plan:** 25 weeks (Nov 23, 2026 – May 16, 2027) = 11-week rebuild/base lead-in + the **Nike Run Club 14-week Half Marathon plan**, with volume raised to peak at 39 mi/week (+4 mi on every week from week 2, added Nov 30 after a 14-mile week 1).
+**Plan:** 25 weeks (Nov 23, 2026 – May 16, 2027) = 11-week rebuild/base lead-in + the **Nike Run Club 14-week Half Marathon plan**, with volume built in 3-up / 1-down blocks to a 38 mi/week peak.
 
 ## Weekly layout
 
@@ -21,20 +21,24 @@ Pilates class weeks: Nov 29, then every other Sunday. Tuesday is never a run day
 
 ## Phases and weekly mileage
 
-| Phase | Weeks | Dates | Miles/week |
+Pattern (from Dec 7): **3 weeks up, 1 week down**, starting from the real first two weeks (14, then a 12-mile down week). Extra miles live on easy and long runs; speed sessions don't change.
+
+| Phase | Weeks | Dates | Miles/week (↓ = down week) |
 |---|---|---|---|
-| 1. Rebuild | 1–6 | Nov 23 – Jan 3 | 10 (ran 14), 16, 18, 20, 18, 22 |
-| 2. Aerobic base | 7–11 | Jan 4 – Feb 7 | 24, 26, 28, 24, 29 |
-| 3. NRC build + 10K (NRC 14→8 to go) | 12–18 | Feb 8 – Mar 28 | 31, 32, 34, 30, 35, 36, 31 |
-| 4. Half-specific (NRC 7→3 to go) | 19–23 | Mar 29 – May 2 | 35, **39**, 36, 38, 35 |
-| 5. Taper (NRC 2→1 to go) | 24–25 | May 3 – May 16 | 26.5, race week (unchanged) |
+| 1. Rebuild | 1–6 | Nov 23 – Jan 3 | 14 (ran), 12↓ (ran), 16, 18, 20, 16↓ |
+| 2. Aerobic base | 7–11 | Jan 4 – Feb 7 | 21, 23, 25, 20↓, 26 |
+| 3. NRC build + 10K (NRC 14→8 to go) | 12–18 | Feb 8 – Mar 28 | 28, 30, 24↓, 31, 33, 35, 28↓ + 10K |
+| 4. Half-specific (NRC 7→3 to go) | 19–23 | Mar 29 – May 2 | 34, 36, **38**, 31↓, 36 |
+| 5. Taper (NRC 2→1 to go) | 24–25 | May 3 – May 16 | 26.5, race week |
+
+Long runs: 5 → 7 mi (Dec) · 8.5 (Feb) · 13 (mid-Mar) · 12-mile dress rehearsal (Apr 17) · **14** (Apr 24) · 8 in the taper.
 
 ## How the NRC plan was adapted
 
 - **Every NRC speed workout is kept as written** (First Speed Run, Triple 7's, Deuces, 8K Tempo, Speedurance, etc.), with a slightly longer warm-up/cool-down (≈1.5 mi / 1 mi).
 - **Volume raised:** NRC recovery runs are extended to 5.5–7.5 mi, and long runs are lengthened (NRC's early 5K–10K long runs become 9–13 mi; the 20K becomes 14 mi). The extra miles go on easy days only — speed sessions are unchanged. Long runs stay NRC-style progression runs.
 - **10K tune-up** in NRC week 8 (weekend of Mar 28) replaces that week's Power Pyramid and 15K long run. The Monday after is an easy run instead of NRC wk 7's fartlek.
-- **Dress rehearsal** (Apr 17): 8 mi (13.1K) at 7:35/mi, as in NRC.
+- **Dress rehearsal** (Apr 17): 12 mi with 8 mi (13.1K) at 7:35/mi in the middle.
 - **Hills** (Runner Up, Hill Hillier Hilliest): gentle grade; run them flat if the Achilles complains.
 - **Race week:** the NRC pre-race speed run moves from Monday to Wednesday.
 
